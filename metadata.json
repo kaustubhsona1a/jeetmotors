@@ -1,0 +1,6 @@
+{
+  "name": "JEET MOTORS VASHI",
+  "description": "JEET MOTORS VASHI - Premium pre-owned car dealership dedicated to providing quality inspected vehicles, transparent transactions and a hassle-free buying experience in Vashi.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
