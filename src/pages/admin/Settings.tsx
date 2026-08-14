@@ -164,174 +164,179 @@ export default function AdminSettings() {
 
 
   return (
-    <div className="space-y-8 max-w-4xl font-sans text-zinc-300">
+    <div className="space-y-8 max-w-4xl font-sans text-slate-300">
       <div>
-        <h1 className="text-3xl font-serif font-bold text-white tracking-widest uppercase">Website Settings Manager</h1>
-        <p className="text-zinc-400 text-xs mt-2 font-mono uppercase tracking-wider font-semibold">Manage public showroom imagery, branding, logos, and custom client delivery photos.</p>
+        <span className="cyber-badge mb-2">SYSTEM CONFIG</span>
+        <h1 className="cyber-heading text-3xl mt-1">Showroom & Website Settings</h1>
+        <p className="text-slate-400 text-xs mt-1.5 font-mono uppercase tracking-wider">Manage brand identity, hero assets, client delivery gallery, and connected social proof media.</p>
       </div>
 
-
-
       {success && (
-        <div className="bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 px-5 py-4 rounded-xl text-xs font-bold uppercase tracking-wider font-mono flex items-center shadow-lg">
+        <div className="bg-emerald-950/40 border border-emerald-500/40 text-emerald-400 px-5 py-4 rounded-xl text-xs font-bold uppercase tracking-wider font-mono flex items-center shadow-[0_0_15px_rgba(16,185,129,0.15)]">
           <span className="w-2 h-2 rounded-full bg-emerald-500 mr-2.5 animate-ping"></span>
           <span>{success}</span>
         </div>
       )}
 
       {errorText && (
-        <div className="bg-red-500/10 border border-red-500/20 text-red-400 px-5 py-4 rounded-xl text-xs font-bold uppercase tracking-wider font-mono flex items-center shadow-lg">
+        <div className="bg-red-950/40 border border-red-500/40 text-red-400 px-5 py-4 rounded-xl text-xs font-bold uppercase tracking-wider font-mono flex items-center shadow-[0_0_15px_rgba(239,68,68,0.15)]">
           <span className="w-2 h-2 rounded-full bg-red-500 mr-2.5 animate-pulse"></span>
           <span>{errorText}</span>
         </div>
       )}
 
-
-
-      <div className="bg-zinc-950/65 backdrop-blur-md rounded-2xl border border-white/5 shadow-2xl p-4 sm:p-6 md:p-8 space-y-10">
+      <div className="cyber-card p-5 sm:p-7 md:p-8 space-y-10">
         
         {/* Logo Section */}
         <div>
-          <h2 className="text-sm font-bold font-serif text-white mb-1 uppercase tracking-widest">Showroom Brand Logo</h2>
-          <p className="text-zinc-500 text-[10px] uppercase font-mono tracking-wider mb-6">Updates logo displayed inside primary front-end header and footer bars.</p>
+          <h2 className="cyber-heading text-sm text-[#EF4444] mb-1 flex items-center gap-2">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#EF4444]" /> Showroom Brand Logo
+          </h2>
+          <p className="text-slate-400 text-[10px] uppercase font-mono tracking-wider mb-6">Updates logo displayed inside primary header navigation and footer bars.</p>
           <div className="flex flex-col md:flex-row items-stretch md:items-start gap-6">
-            <div className="w-52 h-24 overflow-hidden rounded-xl border border-white/5 flex items-center justify-center p-4 bg-black/40 shrink-0 shadow-inner">
+            <div className="w-52 h-24 overflow-hidden rounded-lg border border-red-900/40 flex items-center justify-center p-4 bg-[#080C14] shrink-0 shadow-inner">
               <img src={siteConfig.logo} alt="Logo Preview" className="max-h-16 max-w-full object-contain" />
             </div>
             <div className="flex-grow space-y-4">
-              <label className="block w-full cursor-pointer bg-zinc-900/25 border-2 border-dashed border-white/10 hover:border-white hover:bg-white/5 rounded-xl p-6 transition-all text-center">
+              <label className="block w-full cursor-pointer bg-[#080C14]/60 border-2 border-dashed border-red-900/40 hover:border-[#EF4444] hover:bg-red-950/15 rounded-lg p-6 transition-all text-center">
                 <input type="file" accept="image/*" className="hidden" disabled={isCompressing} onChange={(e) => handleImageUpload(e, 'logo')} />
-                <UploadCloud className="w-8 h-8 text-zinc-500 mx-auto mb-2" />
+                <UploadCloud className="w-8 h-8 text-[#EF4444] mx-auto mb-2" />
                 <p className="text-xs font-bold text-white font-mono uppercase tracking-wider">
                   {isCompressing ? 'Compacting Logo...' : 'Upload New Logo'}
                 </p>
-                <p className="text-[10px] text-zinc-500 font-mono mt-0.5 uppercase tracking-wider">Supports PNG or SVGs (automatically compressed)</p>
+                <p className="text-[10px] text-slate-400 font-mono mt-0.5 uppercase tracking-wider">Supports PNG or SVGs (transparent background recommended)</p>
               </label>
             </div>
           </div>
         </div>
 
-        <hr className="border-white/5" />
+        <hr className="border-red-900/30" />
 
         {/* Home Hero Background Photo (Desktop) */}
-        <div className="border-l-2 border-white pl-4">
+        <div>
           <div className="flex items-center space-x-2 mb-1">
-            <h2 className="text-sm font-serif font-bold text-white uppercase tracking-widest">Home Page Background Photo (Desktop)</h2>
-            <span className="bg-white/10 text-white text-[8px] font-bold font-mono px-2 py-0.5 rounded tracking-wider uppercase border border-white/15">Desktop</span>
-            <span className="bg-white text-zinc-950 text-[8px] font-bold font-mono px-2 py-0.5 rounded tracking-wider uppercase">Active</span>
+            <h2 className="cyber-heading text-sm text-[#EF4444] flex items-center gap-2">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#EF4444]" /> Home Page Hero Backdrop (Desktop)
+            </h2>
+            <span className="bg-red-950/50 text-[#EF4444] text-[8px] font-bold font-mono px-2 py-0.5 rounded tracking-wider uppercase border border-red-500/30">Desktop</span>
+            <span className="bg-[#DC2626] text-white text-[8px] font-bold font-mono px-2 py-0.5 rounded tracking-wider uppercase">Active</span>
           </div>
-          <p className="text-zinc-500 text-[10px] uppercase font-mono tracking-wider mb-6">High-resolution horizontal showcase image displayed as the desktop homepage background.</p>
+          <p className="text-slate-400 text-[10px] uppercase font-mono tracking-wider mb-6">High-resolution horizontal showcase image displayed as the desktop homepage background.</p>
           <div className="flex flex-col md:flex-row items-stretch md:items-start gap-6">
-            <div className="w-52 aspect-video overflow-hidden rounded-xl border border-white/5 bg-zinc-900/30 shrink-0 relative shadow-sm flex items-center justify-center">
+            <div className="w-52 aspect-video overflow-hidden rounded-lg border border-red-900/40 bg-[#080C14] shrink-0 relative shadow-sm flex items-center justify-center">
               {siteConfig.homeHeroImage ? (
                 <img src={siteConfig.homeHeroImage} className="w-full h-full object-cover" alt="Hero Desktop Backdrop" />
               ) : (
                 <div className="text-center p-4">
-                  <p className="text-[10px] text-zinc-500 font-mono uppercase">No photo configured</p>
-                  <p className="text-[8px] text-zinc-600 font-mono mt-1">Default dark solid background will show</p>
+                  <p className="text-[10px] text-slate-500 font-mono uppercase">No photo configured</p>
+                  <p className="text-[8px] text-slate-600 font-mono mt-1">Default dark cyber background will show</p>
                 </div>
               )}
             </div>
             <div className="flex-grow space-y-4">
-              <label className="block w-full cursor-pointer bg-zinc-900/25 border-2 border-dashed border-white/10 hover:border-white hover:bg-white/5 rounded-xl p-6 transition-all text-center">
+              <label className="block w-full cursor-pointer bg-[#080C14]/60 border-2 border-dashed border-red-900/40 hover:border-[#EF4444] hover:bg-red-950/15 rounded-lg p-6 transition-all text-center">
                 <input type="file" accept="image/*" className="hidden" disabled={isCompressing} onChange={(e) => handleImageUpload(e, 'homeHeroImage')} />
-                <UploadCloud className="w-8 h-8 text-zinc-500 mx-auto mb-2" />
+                <UploadCloud className="w-8 h-8 text-[#EF4444] mx-auto mb-2" />
                 <p className="text-xs font-bold text-white font-mono uppercase tracking-wider">
                   {isCompressing ? 'Uploading Photo...' : 'Upload Showroom Background Photo'}
                 </p>
-                <p className="text-[10px] text-zinc-550 font-mono mt-0.5 uppercase tracking-wider">Supports JPG, PNG format files (uploads directly to Supabase)</p>
+                <p className="text-[10px] text-slate-400 font-mono mt-0.5 uppercase tracking-wider">Supports JPG, PNG format files (uploads directly to cloud storage)</p>
               </label>
             </div>
           </div>
         </div>
 
-        <hr className="border-white/5" />
+        <hr className="border-red-900/30" />
 
         {/* Home Hero Background Photo (Mobile) */}
-        <div className="border-l-2 border-white pl-4">
+        <div>
           <div className="flex items-center space-x-2 mb-1">
-            <h2 className="text-sm font-serif font-bold text-white uppercase tracking-widest">Home Page Background Photo (Mobile)</h2>
-            <span className="bg-white/10 text-white text-[8px] font-bold font-mono px-2 py-0.5 rounded tracking-wider uppercase border border-white/15">Mobile</span>
-            <span className="bg-white text-zinc-950 text-[8px] font-bold font-mono px-2 py-0.5 rounded tracking-wider uppercase">Active</span>
+            <h2 className="cyber-heading text-sm text-[#EF4444] flex items-center gap-2">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#EF4444]" /> Home Page Hero Backdrop (Mobile)
+            </h2>
+            <span className="bg-red-950/50 text-[#EF4444] text-[8px] font-bold font-mono px-2 py-0.5 rounded tracking-wider uppercase border border-red-500/30">Mobile</span>
+            <span className="bg-[#DC2626] text-white text-[8px] font-bold font-mono px-2 py-0.5 rounded tracking-wider uppercase">Active</span>
           </div>
-          <p className="text-zinc-500 text-[10px] uppercase font-mono tracking-wider mb-6">Optional portrait showcase image optimized for mobile devices.</p>
+          <p className="text-slate-400 text-[10px] uppercase font-mono tracking-wider mb-6">Optional portrait showcase image optimized for mobile vertical viewports.</p>
           <div className="flex flex-col md:flex-row items-stretch md:items-start gap-6">
-            <div className="w-52 h-44 overflow-hidden rounded-xl border border-white/5 bg-zinc-900/30 shrink-0 relative shadow-sm flex items-center justify-center">
+            <div className="w-52 h-44 overflow-hidden rounded-lg border border-red-900/40 bg-[#080C14] shrink-0 relative shadow-sm flex items-center justify-center">
               {siteConfig.homeHeroMobileImage ? (
                 <img src={siteConfig.homeHeroMobileImage} className="w-full h-full object-cover" alt="Hero Mobile Backdrop" />
               ) : (
                 <div className="text-center p-4">
-                  <p className="text-[10px] text-zinc-500 font-mono uppercase">No mobile photo</p>
-                  <p className="text-[8px] text-zinc-600 font-mono mt-1">Falls back to Desktop Photo</p>
+                  <p className="text-[10px] text-slate-500 font-mono uppercase">No mobile photo</p>
+                  <p className="text-[8px] text-slate-600 font-mono mt-1">Falls back to Desktop Photo</p>
                 </div>
               )}
             </div>
             <div className="flex-grow space-y-4">
-              <label className="block w-full cursor-pointer bg-zinc-900/25 border-2 border-dashed border-white/10 hover:border-white hover:bg-white/5 rounded-xl p-6 transition-all text-center">
+              <label className="block w-full cursor-pointer bg-[#080C14]/60 border-2 border-dashed border-red-900/40 hover:border-[#EF4444] hover:bg-red-950/15 rounded-lg p-6 transition-all text-center">
                 <input type="file" accept="image/*" className="hidden" disabled={isCompressing} onChange={(e) => handleImageUpload(e, 'homeHeroMobileImage')} />
-                <UploadCloud className="w-8 h-8 text-zinc-500 mx-auto mb-2" />
+                <UploadCloud className="w-8 h-8 text-[#EF4444] mx-auto mb-2" />
                 <p className="text-xs font-bold text-white font-mono uppercase tracking-wider">
                   {isCompressing ? 'Uploading Mobile Photo...' : 'Upload Mobile Background Photo'}
                 </p>
-                <p className="text-[10px] text-zinc-550 font-mono mt-0.5 uppercase tracking-wider">Supports JPG, PNG format files (uploads directly to Supabase)</p>
+                <p className="text-[10px] text-slate-400 font-mono mt-0.5 uppercase tracking-wider">Supports JPG, PNG format files (uploads directly to cloud storage)</p>
               </label>
             </div>
           </div>
         </div>
 
-        <hr className="border-white/5" />
+        <hr className="border-red-900/30" />
 
         {/* Client Delivery Photos Manager */}
         <div>
-          <h2 className="text-sm font-bold font-serif text-white mb-1 uppercase tracking-widest">Client Delivery Wall of Fame</h2>
-          <p className="text-zinc-500 text-[10px] uppercase font-mono tracking-wider mb-6">Manage delivery celebration photos rendered in the public customer about page.</p>
+          <h2 className="cyber-heading text-sm text-[#EF4444] mb-1 flex items-center gap-2">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#EF4444]" /> Client Delivery Wall of Fame
+          </h2>
+          <p className="text-slate-400 text-[10px] uppercase font-mono tracking-wider mb-6">Manage delivery celebration photos rendered on the public customer about and trust pages.</p>
           
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
             
             {/* Left: Add Delivery Photo Tools */}
             <div className="space-y-6">
-              <div className="border border-white/5 p-6 rounded-2xl bg-zinc-900/20 shadow-lg">
-                <h3 className="text-[10px] font-bold text-zinc-400 tracking-widest uppercase mb-4 flex items-center font-mono">
-                  <ImageIcon className="w-4 h-4 mr-2 text-zinc-400" />
-                  Upload Local File
+              <div className="border border-red-900/40 p-6 rounded-xl bg-[#080C14] shadow-lg">
+                <h3 className="text-[10px] font-bold text-slate-300 tracking-widest uppercase mb-4 flex items-center font-mono">
+                  <ImageIcon className="w-4 h-4 mr-2 text-[#EF4444]" />
+                  Upload Delivery Moment
                 </h3>
-                <label className="block w-full cursor-pointer bg-zinc-950 border border-dashed border-white/10 hover:border-white hover:bg-white/5 rounded-xl p-6 transition-all text-center">
+                <label className="block w-full cursor-pointer bg-[#0B0F17] border border-dashed border-red-900/50 hover:border-[#EF4444] hover:bg-red-950/20 rounded-lg p-6 transition-all text-center">
                   <input type="file" accept="image/*" className="hidden" disabled={isCompressing} onChange={handleDeliveryUpload} />
-                  <UploadCloud className="w-6 h-6 text-zinc-500 mx-auto mb-2" />
+                  <UploadCloud className="w-7 h-7 text-[#EF4444] mx-auto mb-2" />
                   <p className="text-xs font-bold text-white font-mono uppercase tracking-wider">
-                    {isCompressing ? 'Compacting Photograph...' : 'Upload Patron Moment'}
+                    {isCompressing ? 'Uploading Photo...' : 'Upload Patron Moment'}
                   </p>
-                  <p className="text-[9px] text-zinc-550 font-mono mt-0.5 uppercase tracking-wider font-semibold">PNG, JPG, JPEG files (Max 2MB)</p>
+                  <p className="text-[9px] text-slate-400 font-mono mt-0.5 uppercase tracking-wider font-semibold">PNG, JPG, JPEG files (Max 5MB)</p>
                 </label>
               </div>
             </div>
 
             {/* Right: Current Grid Preview */}
-            <div className="border border-white/5 p-6 rounded-2xl bg-zinc-950/40 shadow-lg">
+            <div className="border border-red-900/40 p-6 rounded-xl bg-[#080C14] shadow-lg">
               <h3 className="text-[10px] font-bold text-white tracking-widest uppercase mb-4 font-mono">
                 Current Delivery Gallery ({(siteConfig.clientDeliveries || []).length})
               </h3>
               
               {(!siteConfig.clientDeliveries || siteConfig.clientDeliveries.length === 0) ? (
-                <div className="text-center py-10 text-zinc-600 font-mono text-[10px] uppercase tracking-wider">
-                  <AlertCircle className="w-6 h-6 mx-auto mb-2 text-zinc-700" />
+                <div className="text-center py-10 text-slate-500 font-mono text-[10px] uppercase tracking-wider">
+                  <AlertCircle className="w-6 h-6 mx-auto mb-2 text-slate-600" />
                   No delivery photos uploaded yet.
                 </div>
               ) : (
                 <div className="grid grid-cols-2 gap-4 max-h-[300px] overflow-y-auto pr-1">
                   {(siteConfig.clientDeliveries || []).map((img, idx) => (
-                    <div key={idx} className="group relative rounded-xl overflow-hidden border border-white/5 bg-zinc-900/50 aspect-[4/3] shadow-inner">
+                    <div key={idx} className="group relative rounded-lg overflow-hidden border border-red-900/40 bg-black aspect-[4/3] shadow-inner">
                       <img src={img} alt={`Patron Preview ${idx + 1}`} className="w-full h-full object-cover" />
-                      <div className="absolute inset-0 bg-zinc-950/60 opacity-0 group-hover:opacity-100 transition-all flex items-center justify-center backdrop-blur-[1px]">
+                      <div className="absolute inset-0 bg-black/70 opacity-0 group-hover:opacity-100 transition-all flex items-center justify-center backdrop-blur-[1px]">
                         <button 
                           onClick={() => handleRemoveDelivery(idx)}
-                          className="bg-red-600 hover:bg-red-700 text-white p-2.5 rounded-xl shadow-md hover:scale-105 transition-all"
+                          className="bg-[#DC2626] hover:bg-[#B91C1C] text-white p-2.5 rounded-lg shadow-md hover:scale-105 transition-all"
                           title="Remove Photograph"
                         >
                           <Trash2 className="w-4 h-4" />
                         </button>
                       </div>
-                      <span className="absolute bottom-1.5 left-1.5 bg-zinc-950/85 text-[8px] font-bold tracking-widest uppercase text-white px-2 py-0.5 rounded border border-white/5 font-mono">
+                      <span className="absolute bottom-1.5 left-1.5 bg-[#080C14]/90 text-[8px] font-bold tracking-widest uppercase text-white px-2 py-0.5 rounded border border-red-900/40 font-mono">
                         #{idx + 1}
                       </span>
                     </div>
@@ -343,29 +348,29 @@ export default function AdminSettings() {
           </div>
         </div>
 
-        <hr className="border-white/5" />
+        <hr className="border-red-900/30" />
 
         {/* Instagram Reels Manager */}
         <div>
-          <h2 className="text-sm font-bold font-serif text-white mb-1 uppercase tracking-widest flex items-center gap-2">
-            <span className="w-1.5 h-1.5 rounded-full bg-white" /> Linked Instagram Reels Feed
+          <h2 className="cyber-heading text-sm text-[#EF4444] mb-1 flex items-center gap-2">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#EF4444]" /> Connected Instagram Reels Feed
           </h2>
-          <p className="text-zinc-500 text-[10px] uppercase font-mono tracking-wider mb-6">Link and arrange your Instagram Reels to showcase actual highlight clips on your home and inventory pages.</p>
+          <p className="text-slate-400 text-[10px] uppercase font-mono tracking-wider mb-6">Link and arrange your Instagram Reels to showcase actual highlight clips on your home and inventory pages.</p>
           
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
             
             {/* Left: Add Reel Link */}
             <div className="space-y-6">
-              <form onSubmit={handleAddReelUrl} className="border border-white/5 p-6 rounded-2xl bg-zinc-900/20 shadow-lg space-y-4">
-                <h3 className="text-[10px] font-bold text-zinc-400 tracking-widest uppercase flex items-center font-mono">
-                  <LinkIcon className="w-4 h-4 mr-2 text-zinc-400" />
+              <form onSubmit={handleAddReelUrl} className="border border-red-900/40 p-6 rounded-xl bg-[#080C14] shadow-lg space-y-4">
+                <h3 className="text-[10px] font-bold text-slate-300 tracking-widest uppercase flex items-center font-mono">
+                  <LinkIcon className="w-4 h-4 mr-2 text-[#EF4444]" />
                   Add Instagram Reel URL
                 </h3>
-                <div className="text-[10px] text-zinc-500 space-y-1 font-mono uppercase bg-black/30 p-4 rounded-xl border border-white/5">
+                <div className="text-[10px] text-slate-400 space-y-1 font-mono uppercase bg-[#0B0F17] p-4 rounded-lg border border-red-900/30">
                   <p className="text-white font-bold">Supported Formats:</p>
                   <p>• https://www.instagram.com/reel/C8O7w-pS9f3/</p>
                   <p>• https://www.instagram.com/p/C3_Y2I1S_0r/</p>
-                  <p className="text-zinc-650 mt-2 text-[9px] normal-case">Linked reels render as fully interactive embedded players on the live website.</p>
+                  <p className="text-slate-500 mt-2 text-[9px] normal-case">Linked reels render as fully interactive embedded players on the live website.</p>
                 </div>
                 <div className="flex gap-2">
                   <input 
@@ -373,11 +378,11 @@ export default function AdminSettings() {
                     value={reelUrl}
                     onChange={(e) => setReelUrl(e.target.value)}
                     placeholder="https://www.instagram.com/reel/..."
-                    className="flex-grow text-xs px-4 py-3 border border-white/5 bg-zinc-950 rounded-xl text-white outline-none placeholder-zinc-700/60 focus:border-white transition-all font-mono"
+                    className="flex-grow text-xs px-4 py-2.5 border border-red-900/40 bg-[#0B0F17] rounded-lg text-white outline-none placeholder-slate-600 focus:border-[#EF4444] transition-all font-mono"
                   />
                   <button 
                     type="submit"
-                    className="bg-white hover:bg-zinc-900 text-zinc-950 hover:text-white border border-transparent hover:border-white/20 font-bold px-4 py-3 rounded-xl text-xs uppercase tracking-widest font-mono transition-all flex items-center shrink-0"
+                    className="bg-[#DC2626] hover:bg-[#B91C1C] text-white border border-red-500/40 font-bold px-4 py-2.5 rounded-lg text-xs uppercase tracking-widest font-mono transition-all flex items-center shrink-0 shadow-[0_0_10px_rgba(220,38,38,0.25)]"
                   >
                     <Plus className="w-3.5 h-3.5 mr-1" /> Add
                   </button>
@@ -386,14 +391,14 @@ export default function AdminSettings() {
             </div>
 
             {/* Right: Reels List with ID extraction */}
-            <div className="border border-white/5 p-6 rounded-2xl bg-zinc-950/40 shadow-lg">
+            <div className="border border-red-900/40 p-6 rounded-xl bg-[#080C14] shadow-lg">
               <h3 className="text-[10px] font-bold text-white tracking-widest uppercase mb-4 font-mono">
                 Current Connected Reels ({(siteConfig.instagramReels || []).length})
               </h3>
               
               {(!siteConfig.instagramReels || siteConfig.instagramReels.length === 0) ? (
-                <div className="text-center py-10 text-zinc-600 font-mono text-[10px] uppercase tracking-wider">
-                  <AlertCircle className="w-6 h-6 mx-auto mb-2 text-zinc-700" />
+                <div className="text-center py-10 text-slate-500 font-mono text-[10px] uppercase tracking-wider">
+                  <AlertCircle className="w-6 h-6 mx-auto mb-2 text-slate-600" />
                   No Instagram Reels linked yet.
                 </div>
               ) : (
@@ -402,19 +407,19 @@ export default function AdminSettings() {
                     const match = url.match(/(?:\/p\/|\/reel\/|\/tv\/)([A-Za-z0-9_-]+)/);
                     const reelId = match ? match[1] : null;
                     return (
-                      <div key={idx} className="flex items-center gap-4 bg-zinc-900/30 border border-white/5 rounded-xl p-3.5 justify-between group">
+                      <div key={idx} className="flex items-center gap-4 bg-[#0B0F17] border border-red-900/30 rounded-lg p-3.5 justify-between group">
                         <div className="truncate flex-grow">
-                          <p className="text-[8px] font-mono font-bold text-zinc-400">REEL #{idx + 1}</p>
-                          <p className="text-[11px] font-mono text-zinc-400 truncate mt-0.5">{url}</p>
+                          <p className="text-[8px] font-mono font-bold text-[#EF4444]">REEL #{idx + 1}</p>
+                          <p className="text-[11px] font-mono text-slate-300 truncate mt-0.5">{url}</p>
                           {reelId && (
-                            <span className="text-[8px] uppercase tracking-wider font-bold bg-white/10 border border-white/20 text-white px-1.5 py-0.5 rounded mt-1.5 inline-block font-mono">
+                            <span className="text-[8px] uppercase tracking-wider font-bold bg-red-950/50 border border-red-500/30 text-red-400 px-1.5 py-0.5 rounded mt-1.5 inline-block font-mono">
                               ID: {reelId}
                             </span>
                           )}
                         </div>
                         <button 
                           onClick={() => handleRemoveReel(idx)}
-                          className="text-zinc-500 hover:text-red-500 hover:bg-red-500/10 p-2 rounded-lg transition-all"
+                          className="text-slate-400 hover:text-red-400 hover:bg-red-950/30 p-2 rounded-lg transition-all"
                           title="Remove Reel"
                         >
                           <Trash2 className="w-4 h-4" />

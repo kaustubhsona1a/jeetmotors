@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { createPortal } from 'react-dom';
 import { useVehicles } from '../../context/VehicleContext';
-import { Trash2 } from 'lucide-react';
+import { Trash2, PhoneCall, Image as ImageIcon, Download, X } from 'lucide-react';
 
 export default function AdminLeads() {
   const { leads, updateLeadStatus, deleteLead } = useVehicles();
@@ -11,44 +11,47 @@ export default function AdminLeads() {
   return (
     <div className="space-y-8">
       <div>
-        <h1 className="text-3xl font-serif font-bold text-white tracking-widest uppercase">Lead Management</h1>
-        <p className="text-zinc-400 text-xs mt-2 font-mono uppercase tracking-wider font-semibold">Track and manage customer inquiries.</p>
+        <span className="cyber-badge mb-2">CRM DISPATCH</span>
+        <h1 className="cyber-heading text-3xl mt-1">Lead Management</h1>
+        <p className="text-slate-400 text-xs mt-1.5 font-mono uppercase tracking-wider">Track, qualify, and convert customer inquiries and trade-in proposals.</p>
       </div>
 
-      <div className="bg-zinc-950/65 backdrop-blur-md rounded-2xl border border-white/5 shadow-lg overflow-hidden">
+      <div className="cyber-card overflow-hidden">
         {leads.length === 0 ? (
-          <div className="p-12 text-center text-zinc-500 font-mono text-xs uppercase tracking-wider">No customer leads found active.</div>
+          <div className="p-16 text-center text-slate-500 font-mono text-xs uppercase tracking-widest">
+            No customer inquiries or valuation leads currently logged.
+          </div>
         ) : (
           <>
             {/* Desktop Table View */}
             <div className="hidden md:block overflow-x-auto">
               <table className="w-full text-xs text-left">
-                <thead className="bg-white/5 text-white text-[10px] uppercase font-bold tracking-widest font-mono border-b border-white/5">
+                <thead className="bg-[#080C14] text-slate-300 text-[10px] uppercase font-bold tracking-widest font-mono border-b border-red-900/30">
                   <tr>
-                    <th className="px-6 py-4">Lead Info</th>
-                    <th className="px-6 py-4">Vehicle Details</th>
+                    <th className="px-6 py-4">Lead Contact</th>
+                    <th className="px-6 py-4">Vehicle Interest / Spec</th>
                     <th className="px-6 py-4">Status</th>
-                    <th className="px-6 py-4">Date</th>
-                    <th className="px-6 py-4 text-right">Action</th>
+                    <th className="px-6 py-4">Logged Date</th>
+                    <th className="px-6 py-4 text-right">Actions</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-white/5 text-zinc-250">
+                <tbody className="divide-y divide-red-900/20 text-slate-300">
                   {leads.map(lead => (
-                    <tr key={lead.id} className="hover:bg-white/5 transition-colors font-mono">
+                    <tr key={lead.id} className="hover:bg-red-950/10 transition-colors font-mono">
                       <td className="px-6 py-4">
                         <p className="font-sans font-bold text-white text-sm">{lead.name}</p>
-                        <p className="text-[10px] text-zinc-400 mt-1">{lead.phone} {lead.email && `• ${lead.email}`}</p>
+                        <p className="text-[10px] text-slate-400 mt-1">{lead.phone} {lead.email && `• ${lead.email}`}</p>
                       </td>
                       <td className="px-6 py-4">
-                        <div className="text-zinc-300 font-bold whitespace-pre-line">{lead.car}</div>
+                        <div className="text-slate-200 font-bold whitespace-pre-line font-sans">{lead.car}</div>
                         {lead.images && lead.images.length > 0 && (
-                          <div className="flex gap-2 mt-2.5 pt-2 border-t border-white/5 flex-wrap">
+                          <div className="flex gap-2 mt-2.5 pt-2 border-t border-red-900/20 flex-wrap">
                             {lead.images.map((img, idx) => (
                               <button 
                                 key={idx} 
                                 type="button"
                                 onClick={() => setActiveImage(img)}
-                                className="block h-12 w-12 rounded-lg overflow-hidden border border-white/10 hover:border-white transition-colors bg-zinc-900 group"
+                                className="block h-11 w-11 rounded-lg overflow-hidden border border-red-900/40 hover:border-[#EF4444] transition-colors bg-[#080C14] group"
                               >
                                 <img src={img} alt={`Attached doc ${idx + 1}`} className="h-full w-full object-cover group-hover:scale-110 transition-transform duration-300" />
                               </button>
@@ -60,30 +63,37 @@ export default function AdminLeads() {
                         <select 
                           value={lead.status}
                           onChange={(e) => updateLeadStatus(lead.id, e.target.value)}
-                          className={`px-3 py-1.5 rounded text-[9px] font-bold uppercase tracking-wider border outline-none cursor-pointer bg-zinc-950 focus:border-white transition-all ${
-                            lead.status === 'New Lead' ? 'border-white/20 text-white bg-white/10' :
-                            lead.status === 'Contacted' ? 'border-zinc-700 text-zinc-400' :
-                            lead.status === 'Negotiating' ? 'border-zinc-700 text-zinc-300 bg-zinc-900/40' :
-                            'border-zinc-800 text-zinc-500'
+                          className={`px-3 py-1.5 rounded-md text-[10px] font-bold uppercase tracking-wider border outline-none cursor-pointer bg-[#0B0F17] focus:border-[#EF4444] transition-all ${
+                            lead.status === 'New Lead' ? 'border-red-500/50 text-red-400 bg-red-950/30' :
+                            lead.status === 'Contacted' ? 'border-slate-700 text-slate-300 bg-slate-900' :
+                            lead.status === 'Interested' ? 'border-emerald-500/40 text-emerald-400 bg-emerald-950/20' :
+                            lead.status === 'Negotiating' ? 'border-amber-500/40 text-amber-300 bg-amber-950/20' :
+                            lead.status === 'Closed/Won' ? 'border-emerald-500/60 text-emerald-300 bg-emerald-950/40' :
+                            'border-slate-800 text-slate-500'
                           }`}
                         >
-                          <option value="New Lead" className="bg-zinc-950 text-white">New Lead</option>
-                          <option value="Contacted" className="bg-zinc-950 text-zinc-400">Contacted</option>
-                          <option value="Interested" className="bg-zinc-950 text-emerald-400">Interested</option>
-                          <option value="Negotiating" className="bg-zinc-950 text-purple-400">Negotiating</option>
-                          <option value="Closed/Won" className="bg-zinc-950 text-emerald-500">Closed/Won</option>
-                          <option value="Closed/Lost" className="bg-zinc-950 text-red-400">Closed/Lost</option>
+                          <option value="New Lead" className="bg-[#0D121D] text-red-400">New Lead</option>
+                          <option value="Contacted" className="bg-[#0D121D] text-slate-300">Contacted</option>
+                          <option value="Interested" className="bg-[#0D121D] text-emerald-400">Interested</option>
+                          <option value="Negotiating" className="bg-[#0D121D] text-amber-400">Negotiating</option>
+                          <option value="Closed/Won" className="bg-[#0D121D] text-emerald-400">Closed / Won</option>
+                          <option value="Closed/Lost" className="bg-[#0D121D] text-slate-400">Closed / Lost</option>
                         </select>
                       </td>
-                      <td className="px-6 py-4 text-zinc-400">{lead.date}</td>
-                      <td className="px-6 py-4 text-right space-x-3">
-                        <a href={`tel:${lead.phone}`} className="text-[10px] text-white hover:text-zinc-300 font-semibold font-mono uppercase tracking-wider transition-colors border border-white/20 hover:border-white px-2 py-1 rounded">Call</a>
+                      <td className="px-6 py-4 text-slate-400">{lead.date}</td>
+                      <td className="px-6 py-4 text-right space-x-2">
+                        <a 
+                          href={`tel:${lead.phone}`} 
+                          className="inline-flex items-center gap-1.5 text-[10px] text-slate-200 hover:text-white bg-slate-900 hover:bg-slate-800 font-semibold font-mono uppercase tracking-wider transition-colors border border-slate-700 hover:border-slate-500 px-3 py-1.5 rounded-md"
+                        >
+                          <PhoneCall className="w-3 h-3 text-[#EF4444]" /> Call
+                        </a>
                         <button 
                           onClick={() => setLeadToDelete(lead)}
-                          className="text-red-500 hover:text-red-400 font-semibold font-mono uppercase tracking-wider transition-colors inline-block align-middle"
+                          className="p-1.5 text-slate-400 hover:text-red-400 bg-slate-900/50 hover:bg-red-950/30 border border-slate-800 hover:border-red-500/40 rounded-md transition-all inline-block align-middle"
                           title="Delete Lead"
                         >
-                          <Trash2 className="w-4 h-4 inline" />
+                          <Trash2 className="w-4 h-4" />
                         </button>
                       </td>
                     </tr>
@@ -93,29 +103,29 @@ export default function AdminLeads() {
             </div>
 
             {/* Mobile Card Layout */}
-            <div className="block md:hidden divide-y divide-white/5 font-mono text-xs">
+            <div className="block md:hidden divide-y divide-red-900/20 font-mono text-xs">
               {leads.map(lead => (
                 <div key={lead.id} className="p-4 space-y-3">
                   <div className="flex justify-between items-start gap-2">
                     <div>
                       <p className="font-sans font-extrabold text-white text-base">{lead.name}</p>
-                      <p className="text-[10px] text-zinc-400 mt-1">{lead.phone}</p>
-                      {lead.email && <p className="text-[10px] text-zinc-500 mt-0.5 lowercase">{lead.email}</p>}
+                      <p className="text-[10px] text-slate-400 mt-1">{lead.phone}</p>
+                      {lead.email && <p className="text-[10px] text-slate-500 mt-0.5 lowercase">{lead.email}</p>}
                     </div>
-                    <span className="text-[10px] text-zinc-500 shrink-0">{lead.date}</span>
+                    <span className="text-[10px] text-slate-500 shrink-0">{lead.date}</span>
                   </div>
 
-                  <div className="bg-white/[0.02] border border-white/5 rounded-lg p-2.5">
-                    <span className="text-[9px] uppercase tracking-wider text-zinc-400 block mb-0.5">Vehicle Interest</span>
-                    <span className="text-white font-bold whitespace-pre-line">{lead.car}</span>
+                  <div className="bg-[#080C14] border border-red-900/30 rounded-lg p-3">
+                    <span className="text-[9px] uppercase tracking-wider text-slate-400 block mb-1 font-bold">Vehicle Interest</span>
+                    <span className="text-white font-bold whitespace-pre-line font-sans">{lead.car}</span>
                     {lead.images && lead.images.length > 0 && (
-                      <div className="flex gap-2 mt-2 pt-2 border-t border-white/5 flex-wrap">
+                      <div className="flex gap-2 mt-2 pt-2 border-t border-red-900/20 flex-wrap">
                         {lead.images.map((img, idx) => (
                           <button 
                             key={idx} 
                             type="button"
                             onClick={() => setActiveImage(img)}
-                            className="block h-10 w-10 rounded-lg overflow-hidden border border-white/10 bg-zinc-900 shrink-0"
+                            className="block h-10 w-10 rounded-lg overflow-hidden border border-red-900/40 bg-black shrink-0"
                           >
                             <img src={img} alt={`Attached doc ${idx + 1}`} className="h-full w-full object-cover" />
                           </button>
@@ -130,32 +140,27 @@ export default function AdminLeads() {
                       <select 
                         value={lead.status}
                         onChange={(e) => updateLeadStatus(lead.id, e.target.value)}
-                        className={`w-full py-2 px-3 rounded-lg text-[10px] font-bold uppercase tracking-widest border outline-none cursor-pointer bg-zinc-950 focus:border-white transition-all font-mono ${
-                          lead.status === 'New Lead' ? 'border-white/20 text-white bg-white/10' :
-                          lead.status === 'Contacted' ? 'border-zinc-700 text-zinc-400' :
-                          lead.status === 'Negotiating' ? 'border-zinc-700 text-zinc-300' :
-                          'border-zinc-800 text-zinc-500'
-                        }`}
+                        className="w-full py-2 px-3 rounded-lg text-[10px] font-bold uppercase tracking-widest border border-red-900/40 outline-none cursor-pointer bg-[#0B0F17] text-white focus:border-[#EF4444] transition-all font-mono"
                       >
-                        <option value="New Lead" className="bg-zinc-950 text-white">New Lead</option>
-                        <option value="Contacted" className="bg-zinc-950 text-zinc-400">Contacted</option>
-                        <option value="Interested" className="bg-zinc-950 text-emerald-400">Interested</option>
-                        <option value="Negotiating" className="bg-zinc-950 text-purple-400">Negotiating</option>
-                        <option value="Closed/Won" className="bg-zinc-950 text-emerald-500">Closed/Won</option>
-                        <option value="Closed/Lost" className="bg-zinc-950 text-red-400">Closed/Lost</option>
+                        <option value="New Lead" className="bg-[#0D121D] text-red-400">New Lead</option>
+                        <option value="Contacted" className="bg-[#0D121D] text-slate-300">Contacted</option>
+                        <option value="Interested" className="bg-[#0D121D] text-emerald-400">Interested</option>
+                        <option value="Negotiating" className="bg-[#0D121D] text-amber-400">Negotiating</option>
+                        <option value="Closed/Won" className="bg-[#0D121D] text-emerald-400">Closed / Won</option>
+                        <option value="Closed/Lost" className="bg-[#0D121D] text-slate-400">Closed / Lost</option>
                       </select>
                     </div>
 
                     <div className="flex items-center space-x-2 shrink-0">
                       <a 
                         href={`tel:${lead.phone}`} 
-                        className="px-3.5 py-2 bg-white/10 hover:bg-white border border-white/20 text-white hover:text-zinc-950 rounded-lg text-[10px] font-extrabold uppercase tracking-widest transition-all"
+                        className="px-3.5 py-2 bg-[#DC2626] hover:bg-[#B91C1C] border border-red-500/40 text-white rounded-lg text-[10px] font-extrabold uppercase tracking-widest transition-all shadow-[0_0_10px_rgba(220,38,38,0.25)]"
                       >
                         Call
                       </a>
                       <button 
                         onClick={() => setLeadToDelete(lead)}
-                        className="p-2 text-zinc-400 hover:text-red-400 bg-zinc-900/40 hover:bg-red-500/10 border border-white/5 hover:border-red-500/30 rounded-lg transition-all"
+                        className="p-2 text-slate-400 hover:text-red-400 bg-slate-900 hover:bg-red-950/40 border border-slate-800 hover:border-red-500/40 rounded-lg transition-all"
                         title="Delete Lead"
                       >
                         <Trash2 className="w-4 h-4" />
@@ -168,30 +173,29 @@ export default function AdminLeads() {
           </>
         )}
       </div>
-      {/* Premium Custom Confirmation Modal */}
+
+      {/* Confirmation Modal */}
       {leadToDelete && createPortal(
         <div className="fixed inset-0 z-[9999] flex items-center justify-center p-4">
-          {/* Backdrop */}
           <div 
             onClick={() => setLeadToDelete(null)}
-            className="fixed inset-0 bg-black/80 backdrop-blur-sm transition-opacity" 
+            className="fixed inset-0 bg-black/85 backdrop-blur-sm transition-opacity" 
           />
           
-          {/* Modal Container */}
-          <div className="bg-zinc-950 border border-white/10 rounded-2xl p-6 sm:p-8 max-w-md w-full relative z-10 shadow-2xl animate-in fade-in zoom-in-95 duration-200 my-auto">
+          <div className="bg-[#0D121D] border border-red-900/50 rounded-xl p-6 sm:p-8 max-w-md w-full relative z-10 shadow-[0_0_30px_rgba(0,0,0,0.8)] animate-in fade-in zoom-in-95 duration-200 my-auto">
             <div className="space-y-4">
-              <div className="w-12 h-12 rounded-xl bg-red-500/10 border border-red-500/25 flex items-center justify-center text-red-500 mx-auto sm:mx-0">
+              <div className="w-12 h-12 rounded-lg bg-red-950/50 border border-red-500/40 flex items-center justify-center text-[#EF4444] mx-auto sm:mx-0">
                 <Trash2 className="w-5 h-5" />
               </div>
               
               <div className="text-center sm:text-left space-y-2">
-                <h3 className="text-lg font-serif font-bold text-white tracking-wider uppercase">Remove Customer Lead</h3>
-                <p className="text-xs text-zinc-400 font-mono uppercase tracking-wider leading-relaxed">
-                  Are you absolutely sure you want to permanently delete the lead for <span className="text-white font-bold font-sans normal-case">{leadToDelete.name}</span>?
+                <h3 className="cyber-heading text-lg text-white">Remove Lead Inquiry</h3>
+                <p className="text-xs text-slate-400 font-mono uppercase tracking-wider leading-relaxed">
+                  Are you sure you want to permanently delete the lead record for <span className="text-white font-bold font-sans normal-case">{leadToDelete.name}</span>?
                 </p>
-                <div className="bg-white/[0.02] border border-white/5 rounded-lg p-3 text-xs text-zinc-400 text-left font-mono">
-                  <span className="text-[9px] uppercase tracking-wider text-white block mb-1">Lead Interest</span>
-                  <p className="text-zinc-300 font-bold leading-relaxed truncate">{leadToDelete.car}</p>
+                <div className="bg-[#080C14] border border-red-900/30 rounded-lg p-3 text-xs text-slate-400 text-left font-mono">
+                  <span className="text-[9px] uppercase tracking-wider text-slate-400 block mb-1 font-bold">Vehicle Reference</span>
+                  <p className="text-slate-200 font-bold leading-relaxed truncate">{leadToDelete.car}</p>
                 </div>
               </div>
 
@@ -199,7 +203,7 @@ export default function AdminLeads() {
                 <button
                   type="button"
                   onClick={() => setLeadToDelete(null)}
-                  className="flex-1 px-4 py-3 bg-zinc-900/50 hover:bg-zinc-800/80 border border-white/5 text-zinc-300 hover:text-white rounded-xl text-xs font-bold tracking-widest font-mono uppercase transition-colors"
+                  className="flex-1 px-4 py-3 bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-300 hover:text-white rounded-lg text-xs font-bold tracking-widest font-mono uppercase transition-colors"
                 >
                   Cancel
                 </button>
@@ -209,7 +213,7 @@ export default function AdminLeads() {
                     deleteLead(leadToDelete.id);
                     setLeadToDelete(null);
                   }}
-                  className="flex-1 px-4 py-3 bg-red-600 hover:bg-red-500 text-white rounded-xl text-xs font-bold tracking-widest font-mono uppercase transition-all shadow-lg shadow-red-900/10"
+                  className="flex-1 px-4 py-3 bg-[#DC2626] hover:bg-[#B91C1C] text-white border border-red-500/40 rounded-lg text-xs font-bold tracking-widest font-mono uppercase transition-all shadow-[0_0_15px_rgba(220,38,38,0.4)]"
                 >
                   Confirm Delete
                 </button>
@@ -220,40 +224,37 @@ export default function AdminLeads() {
         document.body
       )}
 
-      {/* Premium custom attachment Lightbox Modal */}
+      {/* Attachment Lightbox Modal */}
       {activeImage && createPortal(
         <div className="fixed inset-0 z-[9999] flex items-center justify-center p-4">
-          {/* Backdrop */}
           <div 
             onClick={() => setActiveImage(null)}
             className="fixed inset-0 bg-black/90 backdrop-blur-md transition-opacity" 
           />
           
-          {/* Modal Container */}
-          <div className="bg-zinc-950 border border-white/10 rounded-2xl relative z-10 shadow-2xl max-w-3xl w-full overflow-hidden animate-in fade-in zoom-in-95 duration-200">
-            {/* Header / Meta */}
-            <div className="flex justify-between items-center px-6 py-4.5 border-b border-white/5 bg-zinc-900/40">
-              <span className="text-[10px] font-mono uppercase tracking-widest text-zinc-400 font-bold">Attachment Document Preview</span>
+          <div className="bg-[#0D121D] border border-red-900/50 rounded-xl relative z-10 shadow-2xl max-w-3xl w-full overflow-hidden animate-in fade-in zoom-in-95 duration-200">
+            <div className="flex justify-between items-center px-6 py-4 border-b border-red-900/30 bg-[#080C14]">
+              <span className="text-[10px] font-mono uppercase tracking-widest text-[#EF4444] font-bold flex items-center gap-2">
+                <ImageIcon className="w-4 h-4" /> Attached Document / Vehicle Image
+              </span>
               <button 
                 onClick={() => setActiveImage(null)}
-                className="text-zinc-400 hover:text-white font-mono text-[9px] uppercase tracking-widest font-bold border border-white/10 hover:border-white/20 py-1.5 px-3 bg-zinc-950 rounded-lg transition-all"
+                className="text-slate-400 hover:text-white font-mono text-[9px] uppercase tracking-widest font-bold border border-slate-700 hover:border-slate-500 py-1.5 px-3 bg-slate-900 rounded-md transition-all flex items-center gap-1"
               >
-                Close ESC
+                <X className="w-3.5 h-3.5" /> Close
               </button>
             </div>
             
-            {/* Expanded Image Area */}
-            <div className="p-4 flex items-center justify-center bg-zinc-950 min-h-[300px] max-h-[70vh] overflow-auto">
+            <div className="p-4 flex items-center justify-center bg-[#080C14] min-h-[300px] max-h-[70vh] overflow-auto">
               <img 
                 src={activeImage} 
                 alt="Expanded Attachment" 
-                className="max-w-full max-h-[60vh] object-contain rounded-xl select-none shadow-lg border border-white/5"
+                className="max-w-full max-h-[60vh] object-contain rounded-lg select-none shadow-lg border border-red-900/30"
               />
             </div>
 
-            {/* Downloader Footer bar */}
-            <div className="px-6 py-4 border-t border-white/5 bg-zinc-900/20 text-center flex justify-between items-center">
-              <span className="text-[9px] font-mono uppercase tracking-wider text-zinc-500">Encrypted transmission</span>
+            <div className="px-6 py-4 border-t border-red-900/30 bg-[#080C14] text-center flex justify-between items-center">
+              <span className="text-[9px] font-mono uppercase tracking-wider text-slate-500">Secure Showroom Repository</span>
               <button 
                 onClick={() => {
                   const link = document.createElement('a');
@@ -263,9 +264,9 @@ export default function AdminLeads() {
                   link.click();
                   document.body.removeChild(link);
                 }}
-                className="text-[10px] text-white hover:text-zinc-300 font-mono uppercase tracking-widest font-bold transition-all border border-white/20 hover:border-white py-1.5 px-3 rounded-lg"
+                className="inline-flex items-center gap-1.5 text-[10px] text-white hover:text-slate-200 bg-[#DC2626] hover:bg-[#B91C1C] border border-red-500/40 font-mono uppercase tracking-widest font-bold transition-all py-1.5 px-3 rounded-md shadow-sm"
               >
-                Download File ↗
+                <Download className="w-3.5 h-3.5" /> Download File
               </button>
             </div>
           </div>

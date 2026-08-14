@@ -209,96 +209,111 @@ export default function AdminAddVehicle() {
     <form onSubmit={handleSubmit} className="space-y-8 max-w-4xl font-sans">
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-serif font-bold text-white tracking-widest uppercase">{isEditing ? 'Edit Vehicle' : 'Add New Vehicle'}</h1>
-          <p className="text-zinc-400 text-xs mt-2 font-mono uppercase tracking-wider font-semibold">{isEditing ? 'Update the details for this listing in the gallery.' : 'Fill in the specifications to list a new car in inventory.'}</p>
+          <span className="cyber-badge mb-2">{isEditing ? 'MODIFY RECORD' : 'NEW ENTRY'}</span>
+          <h1 className="cyber-heading text-2xl sm:text-3xl mt-1">{isEditing ? 'Edit Vehicle Details' : 'Add New Showroom Vehicle'}</h1>
+          <p className="text-slate-400 text-xs mt-1.5 font-mono uppercase tracking-wider">{isEditing ? 'Update the specifications and media for this listing in the inventory.' : 'Fill in the technical specifications and upload images to publish a new car.'}</p>
         </div>
         <div className="flex gap-2.5 w-full sm:w-auto">
-          <Link to="/dealer-management/inventory" className="flex-grow sm:flex-grow-0 text-center px-4 sm:px-5 py-3.5 bg-zinc-900/40 border border-white/5 text-zinc-300 hover:text-white hover:bg-zinc-800/50 rounded-xl text-xs font-bold tracking-widest font-mono uppercase transition-all">
+          <Link 
+            to="/dealer-management/inventory" 
+            className="flex-grow sm:flex-grow-0 text-center px-4 sm:px-5 py-3 bg-slate-900 border border-slate-700 text-slate-300 hover:text-white hover:bg-slate-800 rounded-lg text-xs font-bold tracking-widest font-mono uppercase transition-all"
+          >
             Cancel
           </Link>
-          <button type="submit" className="flex-grow sm:flex-grow-0 text-center px-4 sm:px-6 py-3.5 bg-white hover:bg-zinc-900 text-zinc-950 hover:text-white border border-transparent hover:border-white/20 rounded-xl text-xs font-bold tracking-widest font-mono uppercase transition-all shadow-sm">{isEditing ? 'Save Changes' : 'Save Vehicle'}</button>
+          <button 
+            type="submit" 
+            className="flex-grow sm:flex-grow-0 text-center px-4 sm:px-6 py-3 bg-[#DC2626] hover:bg-[#B91C1C] text-white border border-red-500/40 rounded-lg text-xs font-bold tracking-widest font-mono uppercase transition-all shadow-[0_0_15px_rgba(220,38,38,0.3)]"
+          >
+            {isEditing ? 'Save Changes' : 'Publish Vehicle'}
+          </button>
         </div>
       </div>
 
-      <div className="bg-zinc-950/65 backdrop-blur-md p-4 sm:p-6 md:p-8 rounded-2xl border border-white/5 shadow-2xl space-y-8 text-zinc-300">
+      <div className="cyber-card p-5 sm:p-7 md:p-8 space-y-8 text-slate-300">
         
         {/* Basic Info */}
         <div>
-          <h2 className="text-sm font-bold font-serif text-white mb-6 border-b border-white/5 pb-2 uppercase tracking-widest">Basic Information</h2>
+          <h2 className="cyber-heading text-sm text-[#EF4444] mb-6 border-b border-red-900/30 pb-3 flex items-center gap-2">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#EF4444]" /> Basic Information
+          </h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             <div className="space-y-2">
-              <label className="text-[10px] uppercase font-mono tracking-wider text-zinc-400 font-bold">Make *</label>
-              <input required name="make" value={formData.make} onChange={handleChange} placeholder="e.g. Honda" className="w-full flex h-12 items-center rounded-xl border border-white/5 bg-zinc-900/30 px-4 py-2 text-xs text-white placeholder-zinc-700 outline-none focus:border-white transition-all font-mono" />
+              <label className="text-[10px] uppercase font-mono tracking-wider text-slate-400 font-bold">Make *</label>
+              <input required name="make" value={formData.make} onChange={handleChange} placeholder="e.g. Honda" className="w-full flex h-11 items-center rounded-lg border border-red-900/40 bg-[#0B0F17] px-4 py-2 text-xs text-white placeholder-slate-600 outline-none focus:border-[#EF4444] transition-all font-mono" />
             </div>
             <div className="space-y-2">
-              <label className="text-[10px] uppercase font-mono tracking-wider text-zinc-400 font-bold">Model *</label>
-              <input required name="model" value={formData.model} onChange={handleChange} placeholder="e.g. City" className="w-full flex h-12 items-center rounded-xl border border-white/5 bg-zinc-900/30 px-4 py-2 text-xs text-white placeholder-zinc-700 outline-none focus:border-white transition-all font-mono" />
+              <label className="text-[10px] uppercase font-mono tracking-wider text-slate-400 font-bold">Model *</label>
+              <input required name="model" value={formData.model} onChange={handleChange} placeholder="e.g. City" className="w-full flex h-11 items-center rounded-lg border border-red-900/40 bg-[#0B0F17] px-4 py-2 text-xs text-white placeholder-slate-600 outline-none focus:border-[#EF4444] transition-all font-mono" />
             </div>
             <div className="space-y-2">
-              <label className="text-[10px] uppercase font-mono tracking-wider text-zinc-400 font-bold">Variant</label>
-              <input name="variant" value={formData.variant} onChange={handleChange} placeholder="e.g. ZX CVT" className="w-full flex h-12 items-center rounded-xl border border-white/5 bg-zinc-900/30 px-4 py-2 text-xs text-white placeholder-zinc-700 outline-none focus:border-white transition-all font-mono" />
+              <label className="text-[10px] uppercase font-mono tracking-wider text-slate-400 font-bold">Variant</label>
+              <input name="variant" value={formData.variant} onChange={handleChange} placeholder="e.g. ZX CVT" className="w-full flex h-11 items-center rounded-lg border border-red-900/40 bg-[#0B0F17] px-4 py-2 text-xs text-white placeholder-slate-600 outline-none focus:border-[#EF4444] transition-all font-mono" />
             </div>
             <div className="space-y-2">
-              <label className="text-[10px] uppercase font-mono tracking-wider text-zinc-400 font-bold">Manufacturing Year *</label>
-              <input required type="number" name="year" value={formData.year} onChange={handleChange} placeholder="2020" className="w-full flex h-12 items-center rounded-xl border border-white/5 bg-zinc-900/30 px-4 py-2 text-xs text-white placeholder-zinc-700 outline-none focus:border-white transition-all font-mono" />
+              <label className="text-[10px] uppercase font-mono tracking-wider text-slate-400 font-bold">Manufacturing Year *</label>
+              <input required type="number" name="year" value={formData.year} onChange={handleChange} placeholder="2020" className="w-full flex h-11 items-center rounded-lg border border-red-900/40 bg-[#0B0F17] px-4 py-2 text-xs text-white placeholder-slate-600 outline-none focus:border-[#EF4444] transition-all font-mono" />
             </div>
             <div className="space-y-2">
-              <label className="text-[10px] uppercase font-mono tracking-wider text-zinc-400 font-bold">Price (₹) *</label>
-              <input required type="number" name="price" value={formData.price} onChange={handleChange} placeholder="1125000" className="w-full flex h-12 items-center rounded-xl border border-white/5 bg-zinc-900/30 px-4 py-2 text-xs text-white placeholder-zinc-700 outline-none focus:border-white transition-all font-mono" />
+              <label className="text-[10px] uppercase font-mono tracking-wider text-slate-400 font-bold">Price (₹) *</label>
+              <input required type="number" name="price" value={formData.price} onChange={handleChange} placeholder="1125000" className="w-full flex h-11 items-center rounded-lg border border-red-900/40 bg-[#0B0F17] px-4 py-2 text-xs text-white placeholder-slate-600 outline-none focus:border-[#EF4444] transition-all font-mono" />
             </div>
             <div className="space-y-2">
-              <label className="text-[10px] uppercase font-mono tracking-wider text-zinc-400 font-bold">Registration Number</label>
-              <input name="registration" value={formData.registration} onChange={handleChange} placeholder="MH-04-XX-XXXX" className="w-full flex h-12 items-center rounded-xl border border-white/5 bg-zinc-900/30 px-4 py-2 text-xs text-white placeholder-zinc-700 outline-none focus:border-white transition-all font-mono" />
+              <label className="text-[10px] uppercase font-mono tracking-wider text-slate-400 font-bold">Registration Number</label>
+              <input name="registration" value={formData.registration} onChange={handleChange} placeholder="MH-04-XX-XXXX" className="w-full flex h-11 items-center rounded-lg border border-red-900/40 bg-[#0B0F17] px-4 py-2 text-xs text-white placeholder-slate-600 outline-none focus:border-[#EF4444] transition-all font-mono" />
             </div>
           </div>
         </div>
 
         {/* Technical Specs */}
         <div>
-          <h2 className="text-sm font-bold font-serif text-white mb-6 border-b border-white/5 pb-2 uppercase tracking-widest">Technical Specifications</h2>
+          <h2 className="cyber-heading text-sm text-[#EF4444] mb-6 border-b border-red-900/30 pb-3 flex items-center gap-2">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#EF4444]" /> Technical Specifications
+          </h2>
           <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
             <div className="space-y-2">
-              <label className="text-[10px] uppercase font-mono tracking-wider text-zinc-400 font-bold">Fuel Type</label>
-              <select name="fuelType" value={formData.fuelType} onChange={handleChange} className="flex h-12 w-full items-center justify-between rounded-xl border border-white/5 bg-zinc-950 px-4 py-2 text-xs text-zinc-300 outline-none focus:border-white transition-all font-mono uppercase tracking-wider">
-                <option className="bg-zinc-950 text-white">Petrol</option>
-                <option className="bg-zinc-950 text-white">Diesel</option>
-                <option className="bg-zinc-950 text-white">CNG</option>
-                <option className="bg-zinc-950 text-white">Electric</option>
+              <label className="text-[10px] uppercase font-mono tracking-wider text-slate-400 font-bold">Fuel Type</label>
+              <select name="fuelType" value={formData.fuelType} onChange={handleChange} className="flex h-11 w-full items-center justify-between rounded-lg border border-red-900/40 bg-[#0B0F17] px-4 py-2 text-xs text-slate-200 outline-none focus:border-[#EF4444] transition-all font-mono uppercase tracking-wider">
+                <option className="bg-[#0D121D] text-white">Petrol</option>
+                <option className="bg-[#0D121D] text-white">Diesel</option>
+                <option className="bg-[#0D121D] text-white">CNG</option>
+                <option className="bg-[#0D121D] text-white">Electric</option>
               </select>
             </div>
             <div className="space-y-2">
-              <label className="text-[10px] uppercase font-mono tracking-wider text-zinc-400 font-bold">Transmission</label>
-              <select name="transmission" value={formData.transmission} onChange={handleChange} className="flex h-12 w-full items-center justify-between rounded-xl border border-white/5 bg-zinc-950 px-4 py-2 text-xs text-zinc-300 outline-none focus:border-white transition-all font-mono uppercase tracking-wider">
-                <option className="bg-zinc-950 text-white">Manual</option>
-                <option className="bg-zinc-950 text-white">Automatic</option>
+              <label className="text-[10px] uppercase font-mono tracking-wider text-slate-400 font-bold">Transmission</label>
+              <select name="transmission" value={formData.transmission} onChange={handleChange} className="flex h-11 w-full items-center justify-between rounded-lg border border-red-900/40 bg-[#0B0F17] px-4 py-2 text-xs text-slate-200 outline-none focus:border-[#EF4444] transition-all font-mono uppercase tracking-wider">
+                <option className="bg-[#0D121D] text-white">Manual</option>
+                <option className="bg-[#0D121D] text-white">Automatic</option>
               </select>
             </div>
             <div className="space-y-2">
-              <label className="text-[10px] uppercase font-mono tracking-wider text-zinc-400 font-bold">Mileage (km) *</label>
-              <input required type="number" name="mileage" value={formData.mileage} onChange={handleChange} placeholder="45000" className="w-full flex h-12 items-center rounded-xl border border-white/5 bg-zinc-900/30 px-4 py-2 text-xs text-white placeholder-zinc-700 outline-none focus:border-white transition-all font-mono" />
+              <label className="text-[10px] uppercase font-mono tracking-wider text-slate-400 font-bold">Mileage (km) *</label>
+              <input required type="number" name="mileage" value={formData.mileage} onChange={handleChange} placeholder="45000" className="w-full flex h-11 items-center rounded-lg border border-red-900/40 bg-[#0B0F17] px-4 py-2 text-xs text-white placeholder-slate-600 outline-none focus:border-[#EF4444] transition-all font-mono" />
             </div>
             <div className="space-y-2">
-              <label className="text-[10px] uppercase font-mono tracking-wider text-zinc-400 font-bold">Ownership</label>
-              <select name="ownership" value={formData.ownership} onChange={handleChange} className="flex h-12 w-full items-center justify-between rounded-xl border border-white/5 bg-zinc-950 px-4 py-2 text-xs text-zinc-300 outline-none focus:border-white transition-all font-mono uppercase tracking-wider">
-                <option className="bg-zinc-950 text-white">1st Owner</option>
-                <option className="bg-zinc-950 text-white">2nd Owner</option>
-                <option className="bg-zinc-950 text-white">3rd+ Owner</option>
+              <label className="text-[10px] uppercase font-mono tracking-wider text-slate-400 font-bold">Ownership</label>
+              <select name="ownership" value={formData.ownership} onChange={handleChange} className="flex h-11 w-full items-center justify-between rounded-lg border border-red-900/40 bg-[#0B0F17] px-4 py-2 text-xs text-slate-200 outline-none focus:border-[#EF4444] transition-all font-mono uppercase tracking-wider">
+                <option className="bg-[#0D121D] text-white">1st Owner</option>
+                <option className="bg-[#0D121D] text-white">2nd Owner</option>
+                <option className="bg-[#0D121D] text-white">3rd+ Owner</option>
               </select>
             </div>
             <div className="space-y-2">
-              <label className="text-[10px] uppercase font-mono tracking-wider text-zinc-400 font-bold">Engine CC</label>
-              <input name="engine" value={formData.engine} onChange={handleChange} placeholder="e.g. 1498 cc" className="w-full flex h-12 items-center rounded-xl border border-white/5 bg-zinc-900/30 px-4 py-2 text-xs text-white placeholder-zinc-700 outline-none focus:border-white transition-all font-mono" />
+              <label className="text-[10px] uppercase font-mono tracking-wider text-slate-400 font-bold">Engine CC</label>
+              <input name="engine" value={formData.engine} onChange={handleChange} placeholder="e.g. 1498 cc" className="w-full flex h-11 items-center rounded-lg border border-red-900/40 bg-[#0B0F17] px-4 py-2 text-xs text-white placeholder-slate-600 outline-none focus:border-[#EF4444] transition-all font-mono" />
             </div>
             <div className="space-y-2">
-              <label className="text-[10px] uppercase font-mono tracking-wider text-zinc-400 font-bold">Color</label>
-              <input name="color" value={formData.color} onChange={handleChange} placeholder="e.g. Radiant Red" className="w-full flex h-12 items-center rounded-xl border border-white/5 bg-zinc-900/30 px-4 py-2 text-xs text-white placeholder-zinc-700 outline-none focus:border-white transition-all font-mono" />
+              <label className="text-[10px] uppercase font-mono tracking-wider text-slate-400 font-bold">Color</label>
+              <input name="color" value={formData.color} onChange={handleChange} placeholder="e.g. Radiant Red" className="w-full flex h-11 items-center rounded-lg border border-red-900/40 bg-[#0B0F17] px-4 py-2 text-xs text-white placeholder-slate-600 outline-none focus:border-[#EF4444] transition-all font-mono" />
             </div>
           </div>
         </div>
 
         {/* Media */}
         <div>
-          <h2 className="text-sm font-bold font-serif text-white mb-6 border-b border-white/5 pb-2 uppercase tracking-widest">Vehicle Gallery</h2>
+          <h2 className="cyber-heading text-sm text-[#EF4444] mb-6 border-b border-red-900/30 pb-3 flex items-center gap-2">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#EF4444]" /> Vehicle Gallery
+          </h2>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-4">
             {images.map((img, i) => (
               <div 
@@ -308,54 +323,56 @@ export default function AdminAddVehicle() {
                 onDragOver={handleDragOver}
                 onDrop={(e) => handleDrop(e, i)}
                 onDragEnd={handleDragEnd}
-                className={`relative aspect-video rounded-xl overflow-hidden border ${draggedIdx === i ? 'border-white opacity-50' : 'border-white/5'} group cursor-move`}
+                className={`relative aspect-video rounded-lg overflow-hidden border ${draggedIdx === i ? 'border-[#EF4444] opacity-50' : 'border-red-900/40'} group cursor-move`}
               >
                 <img src={img} alt={`Preview ${i}`} className="w-full h-full object-cover pointer-events-none" />
-                <div className="absolute top-2 left-2 bg-zinc-950/80 text-white text-[8px] font-bold px-1.5 py-0.5 rounded font-mono border border-white/10 shadow-sm pointer-events-none">
-                  {i === 0 ? 'THUMBNAIL' : `#${i + 1}`}
+                <div className="absolute top-2 left-2 bg-[#080C14]/90 text-white text-[8px] font-bold px-1.5 py-0.5 rounded font-mono border border-red-900/40 shadow-sm pointer-events-none">
+                  {i === 0 ? 'COVER' : `#${i + 1}`}
                 </div>
                 <button 
                   type="button" 
                   onClick={(e) => { e.stopPropagation(); removeImage(i); }}
-                  className="absolute top-2 right-2 bg-red-600 hover:bg-red-500 text-white rounded-full p-1.5 opacity-0 group-hover:opacity-100 transition-opacity z-10"
+                  className="absolute top-2 right-2 bg-[#DC2626] hover:bg-[#B91C1C] text-white rounded-full p-1.5 opacity-0 group-hover:opacity-100 transition-opacity z-10 shadow-md"
                 >
-                  <X className="w-4 h-4" />
+                  <X className="w-3.5 h-3.5" />
                 </button>
               </div>
             ))}
-            <label className="border-2 border-dashed border-white/10 rounded-xl aspect-video flex flex-col items-center justify-center p-4 text-center bg-zinc-900/20 hover:bg-white/5 text-zinc-400 hover:text-white transition-all cursor-pointer font-mono text-xs">
-              <UploadCloud className="w-8 h-8 mb-2" />
+            <label className="border-2 border-dashed border-red-900/50 rounded-lg aspect-video flex flex-col items-center justify-center p-4 text-center bg-[#080C14]/60 hover:bg-red-950/20 text-slate-400 hover:text-white transition-all cursor-pointer font-mono text-xs hover:border-[#EF4444]">
+              <UploadCloud className="w-8 h-8 mb-2 text-[#EF4444]" />
               <span className="font-bold uppercase tracking-wider text-[10px]">
-                {isCompressing ? 'Compacting...' : 'Add Images'}
+                {isCompressing ? 'Uploading...' : 'Add Images'}
               </span>
               <input type="file" multiple accept="image/*" disabled={isCompressing} onChange={handleImageUpload} className="hidden" />
             </label>
           </div>
-          <p className="text-[10px] text-zinc-500 font-mono uppercase tracking-wider mt-2">You can select multiple images to upload. Drag and drop images to reorder them. The first image will be used as the thumbnail.</p>
+          <p className="text-[10px] text-slate-500 font-mono uppercase tracking-wider mt-2">You can select multiple photos to upload. Drag and drop images to reorder them. The first photo is used as the showroom cover.</p>
         </div>
 
         {/* Instagram Reel Link */}
         <div>
-          <h2 className="text-sm font-bold font-serif text-white mb-6 border-b border-white/5 pb-2 uppercase tracking-widest flex items-center gap-2">
-            <span className="w-1.5 h-1.5 rounded-full bg-white" /> Instagram Reel Link
+          <h2 className="cyber-heading text-sm text-[#EF4444] mb-4 border-b border-red-900/30 pb-3 flex items-center gap-2">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#EF4444]" /> Instagram Reel Link
           </h2>
-          <p className="text-zinc-[400] text-xs uppercase font-mono tracking-wider mb-4 leading-relaxed">Add a highlighted Instagram Reel showcasing this vehicle. This will be prominently shown to customers so they can view interactive social proof directly on Instagram.</p>
+          <p className="text-slate-400 text-xs font-mono uppercase tracking-wider mb-4 leading-relaxed">Add a highlighted Instagram Reel showcasing this vehicle. This will be prominently shown to customers so they can view interactive social proof directly.</p>
           <div className="space-y-2">
-            <label className="text-[10px] uppercase font-mono tracking-wider text-zinc-400 font-bold">Instagram Reel URL</label>
+            <label className="text-[10px] uppercase font-mono tracking-wider text-slate-400 font-bold">Instagram Reel URL</label>
             <input 
               name="instagramReel" 
               type="url" 
               value={formData.instagramReel} 
               onChange={handleChange} 
               placeholder="e.g. https://www.instagram.com/reel/C8O7w-pS9f3/" 
-              className="w-full flex h-12 items-center rounded-xl border border-white/5 bg-zinc-900/30 px-4 py-2 text-xs text-white placeholder-zinc-700 outline-none focus:border-white transition-all font-mono" 
+              className="w-full flex h-11 items-center rounded-lg border border-red-900/40 bg-[#0B0F17] px-4 py-2 text-xs text-white placeholder-slate-600 outline-none focus:border-[#EF4444] transition-all font-mono" 
             />
           </div>
         </div>
 
         <div>
-          <h2 className="text-sm font-bold font-serif text-white mb-6 border-b border-white/5 pb-2 uppercase tracking-widest">Description & Notes</h2>
-          <textarea name="description" value={formData.description} onChange={handleChange} placeholder="Enter any specific luxury features, vehicle condition detail, or custom service information..." className="flex w-full rounded-xl border border-white/5 bg-zinc-900/30 px-4 py-3 text-xs text-zinc-200 placeholder-zinc-700 min-h-[120px] outline-none focus:border-white transition-all font-mono" />
+          <h2 className="cyber-heading text-sm text-[#EF4444] mb-4 border-b border-red-900/30 pb-3 flex items-center gap-2">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#EF4444]" /> Description & Notes
+          </h2>
+          <textarea name="description" value={formData.description} onChange={handleChange} placeholder="Enter any specific vehicle features, condition details, warranty, or custom service history notes..." className="flex w-full rounded-lg border border-red-900/40 bg-[#0B0F17] px-4 py-3 text-xs text-slate-200 placeholder-slate-600 min-h-[120px] outline-none focus:border-[#EF4444] transition-all font-mono" />
         </div>
 
       </div>
