@@ -61,10 +61,10 @@ export default function CustomerLayout() {
     }
   }, [scrollY, isHomePage]);
 
-  // Custom multi-tap tracker for dealer console access on mobile (esp. iPhone Safari)
+  // Multi-tap tracker for dealer console access on Safari, iOS & all mobile/desktop devices
   const tapCountRef = React.useRef(0);
   const lastTapTimeRef = React.useRef(0);
-  const isTouchRef = React.useRef(false);
+  const resetTimerRef = React.useRef<NodeJS.Timeout | null>(null);
 
   React.useEffect(() => {
     const handleScroll = () => {
@@ -79,45 +79,64 @@ export default function CustomerLayout() {
   const closeMenu = () => setIsMenuOpen(false);
 
   const handleSecretLogin = () => {
+    // Optional haptic pulse on devices that support vibration API
+    try {
+      if (typeof navigator !== 'undefined' && 'vibrate' in navigator) {
+        navigator.vibrate([40, 60, 80]);
+      }
+    } catch {
+      // Ignore vibration error on unsupported platforms
+    }
+
     loginAsDealer();
     setNotification('Dealer session unlocked. Redirecting to showroom console...');
     setTimeout(() => {
       navigate('/dealer-management');
       setNotification('');
-    }, 1500);
+    }, 1200);
   };
 
-  const registerTap = () => {
+  const handleSecretTap = (e?: React.SyntheticEvent) => {
     const now = Date.now();
-    const lastTapTime = lastTapTimeRef.current;
-    const currentTapCount = tapCountRef.current;
+    const timeSinceLast = now - lastTapTimeRef.current;
 
-    if (now - lastTapTime < 800) {
-      const nextCount = currentTapCount + 1;
-      if (nextCount >= 3) {
-        handleSecretLogin();
-        tapCountRef.current = 0;
-      } else {
-        tapCountRef.current = nextCount;
-      }
+    // Deduplicate touch event followed immediately by synthetic click (< 80ms)
+    if (timeSinceLast < 80 && timeSinceLast > 0) {
+      return;
+    }
+
+    lastTapTimeRef.current = now;
+
+    if (resetTimerRef.current) {
+      clearTimeout(resetTimerRef.current);
+    }
+
+    if (timeSinceLast < 1100 && timeSinceLast > 0) {
+      tapCountRef.current += 1;
     } else {
       tapCountRef.current = 1;
     }
-    lastTapTimeRef.current = now;
+
+    if (tapCountRef.current >= 3) {
+      tapCountRef.current = 0;
+      handleSecretLogin();
+    } else {
+      resetTimerRef.current = setTimeout(() => {
+        tapCountRef.current = 0;
+      }, 1100);
+    }
   };
 
   const handleCopyrightClick = (e: React.MouseEvent) => {
-    if (isTouchRef.current) {
-      // Handled by touch event, reset flag and skip click to avoid double registering
-      isTouchRef.current = false;
+    if (e.detail >= 3) {
+      handleSecretLogin();
       return;
     }
-    registerTap();
+    handleSecretTap(e);
   };
 
   const handleCopyrightTouch = (e: React.TouchEvent) => {
-    isTouchRef.current = true;
-    registerTap();
+    handleSecretTap(e);
   };
 
   const showVideo = false;
@@ -338,7 +357,14 @@ export default function CustomerLayout() {
 
         <div className="container mx-auto max-w-7xl grid grid-cols-1 md:grid-cols-3 gap-16 relative z-10 text-slate-300">
           <div className="space-y-6 md:col-span-1">
-            <div className="flex items-center inline-flex mb-4">
+            <div 
+              onClick={handleCopyrightClick}
+              onTouchEnd={handleCopyrightTouch}
+              role="button"
+              tabIndex={0}
+              title="JEET MOTORS VASHI"
+              className="flex items-center inline-flex mb-4 secret-tap-trigger select-none cursor-pointer group"
+            >
               {siteConfig.logo ? (
                 <img 
                   src={siteConfig.logo} 
@@ -351,7 +377,7 @@ export default function CustomerLayout() {
                 />
               ) : null}
               <div className={`${siteConfig.logo ? 'hidden' : 'flex'} flex-col items-start nv-logo-text`}>
-                <h1 className="text-xl font-serif tracking-widest leading-none font-black uppercase text-white">
+                <h1 className="text-xl font-serif tracking-widest leading-none font-black uppercase text-white group-hover:text-red-400 transition-colors">
                   JEET MOTORS VASHI
                 </h1>
                 <p className="text-[9px] uppercase tracking-[0.4em] text-red-400 font-mono mt-1.5 font-bold">PREMIUM DEALERSHIP</p>
@@ -396,10 +422,11 @@ export default function CustomerLayout() {
         <div className="container mx-auto max-w-7xl mt-20 pt-8 border-t border-red-950 text-[10px] tracking-widest uppercase text-slate-400 flex flex-col md:flex-row justify-between items-center font-mono font-semibold">
           <p 
             onClick={handleCopyrightClick}
-            onTouchStart={handleCopyrightTouch}
+            onTouchEnd={handleCopyrightTouch}
             role="button"
             tabIndex={0}
-            className="select-none text-slate-400 cursor-pointer touch-manipulation hover:text-white outline-none active:text-white transition-colors"
+            aria-label="Dealer Console Access / Copyright"
+            className="select-none text-slate-400 cursor-pointer secret-tap-trigger hover:text-white outline-none active:text-white transition-colors py-2 px-1 inline-block -my-2"
           >
             &copy; 2019 JEET MOTORS VASHI. All rights reserved.
           </p>
