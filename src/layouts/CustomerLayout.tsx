@@ -170,17 +170,15 @@ export default function CustomerLayout() {
             onLoadedMetadata={handleLoadedMetadata}
           />
         ) : (
-          siteConfig.homeHeroImage && (
-            <img 
-              src={siteConfig.homeHeroImage}
-              alt="Showroom Desktop Backdrop"
-              className={`hidden md:block absolute inset-0 w-full h-full object-cover object-top transition-all duration-700 ease-in-out ${
-                isHomePage 
-                  ? (isFading ? 'opacity-0' : (isScrolled ? 'opacity-35 blur-[8px] scale-105' : 'opacity-100 blur-none scale-100')) 
-                  : 'opacity-30 blur-[8px] scale-105'
-              }`}
-            />
-          )
+          <img 
+            src={siteConfig.homeHeroImage || '/jmlaptop.png'}
+            alt="Showroom Desktop Backdrop"
+            className={`hidden md:block absolute inset-0 w-full h-full object-cover object-top transition-all duration-700 ease-in-out ${
+              isHomePage 
+                ? (isFading ? 'opacity-0' : (isScrolled ? 'opacity-35 blur-[8px] scale-105' : 'opacity-100 blur-none scale-100')) 
+                : 'opacity-30 blur-[8px] scale-105'
+            }`}
+          />
         )}
         
         {/* Mobile-specific Showcase Backdrop */}
@@ -199,17 +197,15 @@ export default function CustomerLayout() {
             onLoadedMetadata={handleLoadedMetadata}
           />
         ) : (
-          (siteConfig.homeHeroMobileImage || siteConfig.homeHeroImage) && (
-            <img 
-              src={siteConfig.homeHeroMobileImage || siteConfig.homeHeroImage}
-              alt="Showroom Mobile Backdrop"
-              className={`block md:hidden absolute inset-0 w-full h-full object-cover object-top transition-all duration-700 ease-in-out ${
-                isHomePage 
-                  ? (isFading ? 'opacity-0' : (isScrolled ? 'opacity-35 blur-[8px] scale-105' : 'opacity-100 blur-none scale-100')) 
-                  : 'opacity-30 blur-[8px] scale-105'
-              }`}
-            />
-          )
+          <img 
+            src={siteConfig.homeHeroMobileImage || siteConfig.homeHeroImage || '/jmmobile.png'}
+            alt="Showroom Mobile Backdrop"
+            className={`block md:hidden absolute inset-0 w-full h-full object-cover object-top transition-all duration-700 ease-in-out ${
+              isHomePage 
+                ? (isFading ? 'opacity-0' : (isScrolled ? 'opacity-35 blur-[8px] scale-105' : 'opacity-100 blur-none scale-100')) 
+                : 'opacity-30 blur-[8px] scale-105'
+            }`}
+          />
         )}
         
         {/* Dynamic clean overlay: transparent on hero section so image is clearly visible as it is; darkened & blurred on scroll or on other pages */}
@@ -249,16 +245,11 @@ export default function CustomerLayout() {
 
           <div className="container mx-auto max-w-7xl px-4 flex justify-between items-center">
             
-            {/* Left Side: Branding Text & Logo Only */}
-            <Link to="/" className="flex items-center shrink-0 select-none">
-              {siteConfig.logo ? (
-                <img src={siteConfig.logo} alt="JEET MOTORS VASHI" className="h-10 sm:h-12 md:h-14 lg:h-16 w-auto max-w-[220px] object-contain transition-all duration-300 drop-shadow-md" />
-              ) : (
-                <div className="flex flex-col">
-                  <span className="font-serif text-lg sm:text-xl font-black tracking-widest text-[#EF4444] uppercase drop-shadow-sm">JEET MOTORS VASHI</span>
-                  <span className="text-[9px] font-mono tracking-widest text-slate-400 uppercase">PREMIUM DEALERSHIP</span>
-                </div>
-              )}
+            {/* Left Side: Branding Text */}
+            <Link to="/" className="flex items-center shrink-0 select-none group">
+              <span className="cyber-heading text-sm sm:text-base md:text-lg font-black tracking-[0.22em] text-white group-hover:text-[#EF4444] transition-colors uppercase">
+                JEET MOTORS
+              </span>
             </Link>
 
             {/* Right/Middle Side: Desktop Navigation & Social Actions */}

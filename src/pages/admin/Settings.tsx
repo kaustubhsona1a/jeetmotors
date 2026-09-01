@@ -195,7 +195,7 @@ export default function AdminSettings() {
           <p className="text-slate-400 text-[10px] uppercase font-mono tracking-wider mb-6">Updates logo displayed inside primary header navigation and footer bars.</p>
           <div className="flex flex-col md:flex-row items-stretch md:items-start gap-6">
             <div className="w-52 h-24 overflow-hidden rounded-lg border border-red-900/40 flex items-center justify-center p-4 bg-[#080C14] shrink-0 shadow-inner">
-              <img src={siteConfig.logo} alt="Logo Preview" className="max-h-16 max-w-full object-contain" />
+              <img src={siteConfig.logo || '/jmlogo.jpeg'} alt="Logo Preview" className="max-h-16 max-w-full object-contain" />
             </div>
             <div className="flex-grow space-y-4">
               <label className="block w-full cursor-pointer bg-[#080C14]/60 border-2 border-dashed border-red-900/40 hover:border-[#EF4444] hover:bg-red-950/15 rounded-lg p-6 transition-all text-center">
@@ -224,14 +224,7 @@ export default function AdminSettings() {
           <p className="text-slate-400 text-[10px] uppercase font-mono tracking-wider mb-6">High-resolution horizontal showcase image displayed as the desktop homepage background.</p>
           <div className="flex flex-col md:flex-row items-stretch md:items-start gap-6">
             <div className="w-52 aspect-video overflow-hidden rounded-lg border border-red-900/40 bg-[#080C14] shrink-0 relative shadow-sm flex items-center justify-center">
-              {siteConfig.homeHeroImage ? (
-                <img src={siteConfig.homeHeroImage} className="w-full h-full object-cover" alt="Hero Desktop Backdrop" />
-              ) : (
-                <div className="text-center p-4">
-                  <p className="text-[10px] text-slate-500 font-mono uppercase">No photo configured</p>
-                  <p className="text-[8px] text-slate-600 font-mono mt-1">Default dark cyber background will show</p>
-                </div>
-              )}
+              <img src={siteConfig.homeHeroImage || '/jmlaptop.png'} className="w-full h-full object-cover" alt="Hero Desktop Backdrop" />
             </div>
             <div className="flex-grow space-y-4">
               <label className="block w-full cursor-pointer bg-[#080C14]/60 border-2 border-dashed border-red-900/40 hover:border-[#EF4444] hover:bg-red-950/15 rounded-lg p-6 transition-all text-center">
@@ -260,14 +253,7 @@ export default function AdminSettings() {
           <p className="text-slate-400 text-[10px] uppercase font-mono tracking-wider mb-6">Optional portrait showcase image optimized for mobile vertical viewports.</p>
           <div className="flex flex-col md:flex-row items-stretch md:items-start gap-6">
             <div className="w-52 h-44 overflow-hidden rounded-lg border border-red-900/40 bg-[#080C14] shrink-0 relative shadow-sm flex items-center justify-center">
-              {siteConfig.homeHeroMobileImage ? (
-                <img src={siteConfig.homeHeroMobileImage} className="w-full h-full object-cover" alt="Hero Mobile Backdrop" />
-              ) : (
-                <div className="text-center p-4">
-                  <p className="text-[10px] text-slate-500 font-mono uppercase">No mobile photo</p>
-                  <p className="text-[8px] text-slate-600 font-mono mt-1">Falls back to Desktop Photo</p>
-                </div>
-              )}
+              <img src={siteConfig.homeHeroMobileImage || '/jmmobile.png'} className="w-full h-full object-cover" alt="Hero Mobile Backdrop" />
             </div>
             <div className="flex-grow space-y-4">
               <label className="block w-full cursor-pointer bg-[#080C14]/60 border-2 border-dashed border-red-900/40 hover:border-[#EF4444] hover:bg-red-950/15 rounded-lg p-6 transition-all text-center">

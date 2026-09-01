@@ -62,18 +62,33 @@ const VehicleContext = createContext<VehicleContextType | undefined>(undefined);
 
 const DEFAULT_CONFIG: SiteConfig = {
   aboutImage: '',
-  homeHeroImage: '',
+  homeHeroImage: '/jmlaptop.png',
+  homeHeroMobileImage: '/jmmobile.png',
   homeHeroVideo: '',
   homeHeroMobileVideo: '',
-  homeHeroType: 'video',
-  logo: '/logo.png',
+  homeHeroType: 'image',
+  logo: '/jmlogo.jpeg',
   clientDeliveries: [],
   instagramReels: []
 };
 
 export function sanitizeHeroImage(path: string | undefined): string {
-  if (!path || path === '/backdrop.jpg' || path.trim() === '') {
-    return "";
+  if (!path || path === '/backdrop.jpg' || path.trim() === '' || path.includes('site_settings/homeHero')) {
+    return "/jmlaptop.png";
+  }
+  return path;
+}
+
+export function sanitizeHeroMobileImage(path: string | undefined): string {
+  if (!path || path.trim() === '' || path.includes('site_settings/homeHeroMobile')) {
+    return "/jmmobile.png";
+  }
+  return path;
+}
+
+export function sanitizeLogoImage(path: string | undefined): string {
+  if (!path || path === '/logo.png' || path.trim() === '' || path.includes('site_settings/logo')) {
+    return "/jmlogo.jpeg";
   }
   return path;
 }
@@ -414,11 +429,11 @@ export function VehicleProvider({ children }: { children: ReactNode }) {
               id: siteData.id,
               aboutImage: sanitizeAboutImage(fetchedAboutImage),
               homeHeroImage: sanitizeHeroImage(siteData.homeHeroImage || siteData.home_hero_image_url || siteData.home_hero_image || DEFAULT_CONFIG.homeHeroImage),
-              homeHeroMobileImage: fetchedHomeHeroMobileImage,
+              homeHeroMobileImage: sanitizeHeroMobileImage(fetchedHomeHeroMobileImage || DEFAULT_CONFIG.homeHeroMobileImage),
               homeHeroVideo: fetchedHomeHeroVideo,
               homeHeroMobileVideo: fetchedHomeHeroMobileVideo,
               homeHeroType: fetchedHomeHeroType,
-              logo: siteData.logo || siteData.logo_url || DEFAULT_CONFIG.logo,
+              logo: sanitizeLogoImage(siteData.logo || siteData.logo_url || DEFAULT_CONFIG.logo),
               clientDeliveries: fetchedClientDeliveries || DEFAULT_CONFIG.clientDeliveries,
               instagramReels: fetchedInstagramReels || DEFAULT_CONFIG.instagramReels || []
             };

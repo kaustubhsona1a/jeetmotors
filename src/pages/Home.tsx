@@ -58,7 +58,7 @@ export default function Home() {
         <meta name="description" content={defaultDesc} />
         <meta property="og:title" content="JEET MOTORS VASHI | Premium Pre-Owned Cars Vashi, Navi Mumbai" />
         <meta property="og:description" content={defaultDesc} />
-        <meta property="og:image" content={siteConfig.homeHeroImage} />
+        <meta property="og:image" content={siteConfig.homeHeroImage || '/jmlaptop.png'} />
         <meta property="og:url" content={siteUrl} />
         <meta name="twitter:card" content="summary_large_image" />
       </Helmet>

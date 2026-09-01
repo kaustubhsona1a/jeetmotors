@@ -126,36 +126,20 @@ export async function cleanupLegacyImageVariants(bucket: string = 'vehicle-image
 }
 
 export async function uploadImageToStorage(file: File, path: string, bucket: string = 'vehicle-images'): Promise<string> {
-  let finalFile = file;
+  const isShowcase = bucket === 'site_settings' || path.includes('site_settings') || path.includes('logo') || path.includes('hero') || path.includes('about') || path.includes('delivery');
   
-  if (file.type.startsWith('image/') && !file.type.includes('svg')) {
-    const isShowcase = bucket === 'site_settings' || path.includes('site_settings') || path.includes('logo') || path.includes('hero') || path.includes('about') || path.includes('delivery');
-    
-    if (!isShowcase) {
-      try {
-        const options = {
-          maxSizeMB: 0.5, // Budget thumbnail boundary (~500 KB) requested by user
-          maxWidthOrHeight: 1440, // Crisp HD resolution envelope for pristine sharpness
-          useWebWorker: true,
-          fileType: 'image/webp' as string, // WebP is key to delivering high resolution & sharpness at ~500 KB
-          initialQuality: 0.88 // Sharp baseline quality
-        };
-        finalFile = await imageCompression(file, options);
-      } catch (err) {
-        console.warn('Image compression failed, using original', err);
-      }
-    } else {
-      console.log('Skipping image compression for showcase asset:', file.name, 'Path:', path, 'Bucket:', bucket);
-    }
-  }
+  const finalFile = isShowcase ? file : await compressImage(file);
 
   const fileExt = finalFile.type === 'image/webp' ? 'webp' : (finalFile.name.split('.').pop() || 'jpg');
-  const fileName = `${Math.random()}.${fileExt}`;
+  const fileName = `${Date.now()}_${Math.random().toString(36).substring(2, 9)}.${fileExt}`;
   const filePath = `${path}/${fileName}`;
 
   const { error: uploadError } = await supabase.storage
     .from(bucket)
-    .upload(filePath, finalFile);
+    .upload(filePath, finalFile, {
+      cacheControl: '31536000',
+      upsert: false
+    });
 
   if (uploadError) {
     throw uploadError;
@@ -164,6 +148,188 @@ export async function uploadImageToStorage(file: File, path: string, bucket: str
   const { data } = supabase.storage
     .from(bucket)
     .getPublicUrl(filePath);
+
+  return data.publicUrl;
+}
+
+/**
+ * High quality, super-fast client-side compression pipeline.
+ * Designed for iPhone HEIC, Android High-Res, and Laptop/Mac DSLR photos.
+ * Downscales to 1280px max-dimension and compresses to high-clarity WebP/JPEG under 200KB.
+ */
+export async function compressImage(
+  file: File, 
+  options?: { maxDimension?: number; targetQuality?: number; isShowcase?: boolean }
+): Promise<File> {
+  // Skip compression for non-images or showcase branding assets if requested
+  if (options?.isShowcase || (!file.type.startsWith('image/') && !file.name.match(/\.(heic|heif|jpe?g|png|webp|mov)$/i))) {
+    return file;
+  }
+
+  // 1280px is optimal HD for retina mobile & desktop galleries
+  const maxDim = options?.maxDimension || 1280;
+  const initialQuality = options?.targetQuality || 0.75;
+
+  try {
+    let img: HTMLImageElement | null = new Image();
+    let objectUrl = URL.createObjectURL(file);
+    img.src = objectUrl;
+
+    const loaded = await new Promise<boolean>((resolve) => {
+      if (!img) return resolve(false);
+      img.onload = () => resolve(true);
+      img.onerror = () => resolve(false);
+      if (img.complete && img.naturalWidth) resolve(true);
+    });
+
+    // If direct HTMLImageElement load failed (e.g. raw unconverted HEIC on desktop), try Web Worker fallback
+    if (!loaded || !img.naturalWidth || !img.naturalHeight) {
+      URL.revokeObjectURL(objectUrl);
+      try {
+        const fallbackOptions = {
+          maxSizeMB: 0.2, // ~200 KB target
+          maxWidthOrHeight: maxDim,
+          useWebWorker: true,
+          initialQuality: 0.75
+        };
+        const compressedBlob = await imageCompression(file, fallbackOptions);
+        return new File([compressedBlob], file.name.replace(/\.[^/.]+$/, '') + '.jpg', { 
+          type: 'image/jpeg', 
+          lastModified: Date.now() 
+        });
+      } catch {
+        return file;
+      }
+    }
+
+    const renderToCanvas = (targetMaxDim: number) => {
+      let width = img!.naturalWidth || img!.width;
+      let height = img!.naturalHeight || img!.height;
+
+      if (width > targetMaxDim || height > targetMaxDim) {
+        if (width > height) {
+          height = Math.round((height * targetMaxDim) / width);
+          width = targetMaxDim;
+        } else {
+          width = Math.round((width * targetMaxDim) / height);
+          height = targetMaxDim;
+        }
+      }
+
+      const canvas = document.createElement('canvas');
+      canvas.width = width;
+      canvas.height = height;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return null;
+
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = 'high';
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillRect(0, 0, width, height);
+      ctx.drawImage(img!, 0, 0, width, height);
+
+      return canvas;
+    };
+
+    const getBlob = (canvas: HTMLCanvasElement, mimeType: string, q: number): Promise<Blob | null> => {
+      return new Promise((resolve) => {
+        try {
+          canvas.toBlob((b) => resolve(b), mimeType, q);
+        } catch {
+          resolve(null);
+        }
+      });
+    };
+
+    let canvas = renderToCanvas(maxDim);
+    if (!canvas) {
+      URL.revokeObjectURL(objectUrl);
+      return file;
+    }
+
+    // Step 1: Quality pass at 0.75
+    let jpegBlob = await getBlob(canvas, 'image/jpeg', initialQuality);
+    let webpBlob = await getBlob(canvas, 'image/webp', initialQuality);
+
+    // Step 2: If file is larger than 220KB, adaptively reduce quality to 0.68
+    if (jpegBlob && jpegBlob.size > 220 * 1024) {
+      const tighterJpeg = await getBlob(canvas, 'image/jpeg', 0.68);
+      if (tighterJpeg) jpegBlob = tighterJpeg;
+    }
+
+    if (webpBlob && webpBlob.size > 220 * 1024) {
+      const tighterWebp = await getBlob(canvas, 'image/webp', 0.68);
+      if (tighterWebp) webpBlob = tighterWebp;
+    }
+
+    // Step 3: If STILL larger than 240KB (e.g. high-detail car reflections), downscale to 1080px
+    if (jpegBlob && jpegBlob.size > 240 * 1024) {
+      const canvas1080 = renderToCanvas(1080);
+      if (canvas1080) {
+        const scaledJpeg = await getBlob(canvas1080, 'image/jpeg', 0.70);
+        if (scaledJpeg) jpegBlob = scaledJpeg;
+        const scaledWebp = await getBlob(canvas1080, 'image/webp', 0.70);
+        if (scaledWebp) webpBlob = scaledWebp;
+      }
+    }
+
+    URL.revokeObjectURL(objectUrl);
+    img = null;
+
+    let finalBlob: Blob | null = jpegBlob;
+    let finalExt = 'jpg';
+    let finalType = 'image/jpeg';
+
+    // Pick WebP if it is smaller, valid, and under 220KB; otherwise fallback to crisp JPEG
+    if (
+      webpBlob && 
+      webpBlob.type === 'image/webp' && 
+      webpBlob.size > 0 && 
+      jpegBlob && 
+      webpBlob.size <= jpegBlob.size && 
+      webpBlob.size < 220 * 1024
+    ) {
+      finalBlob = webpBlob;
+      finalExt = 'webp';
+      finalType = 'image/webp';
+    }
+
+    if (!finalBlob) {
+      return file;
+    }
+
+    const cleanBaseName = file.name.replace(/\.[^/.]+$/, '');
+    const newFileName = `${cleanBaseName}.${finalExt}`;
+    return new File([finalBlob], newFileName, { type: finalType, lastModified: Date.now() });
+
+  } catch (err) {
+    console.warn('[IMAGE COMPRESS ERROR] Canvas compression failed, using original file:', err);
+    return file;
+  }
+}
+
+/**
+ * Storage upload integration that processes each file before upload
+ */
+export async function uploadVehicleImage(file: File, carId: string): Promise<string> {
+  const compressedFile = await compressImage(file);
+  const fileExt = compressedFile.name.split('.').pop() || 'jpg';
+  const fileName = `${carId}/${Date.now()}_${Math.random().toString(36).substring(2, 9)}.${fileExt}`;
+  
+  const { error: uploadError } = await supabase.storage
+    .from('vehicle-images')
+    .upload(fileName, compressedFile, {
+      cacheControl: '31536000',
+      upsert: false
+    });
+
+  if (uploadError) {
+    throw uploadError;
+  }
+
+  const { data } = supabase.storage
+    .from('vehicle-images')
+    .getPublicUrl(fileName);
 
   return data.publicUrl;
 }

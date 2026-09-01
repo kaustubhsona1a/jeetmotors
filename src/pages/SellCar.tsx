@@ -1,7 +1,6 @@
 import React, { useState, FormEvent, useRef, DragEvent, ChangeEvent } from 'react';
 import { useVehicles } from '../context/VehicleContext';
-import { uploadImageToStorage } from '../lib/supabase';
-import imageCompression from 'browser-image-compression';
+import { uploadImageToStorage, compressImage } from '../lib/supabase';
 import { Camera, Image as ImageIcon, Upload, X, Loader2 } from 'lucide-react';
 import { CyberButton } from '../components/CyberButton';
 
@@ -80,19 +79,13 @@ export default function SellCar() {
       } catch (err) {
         console.warn('[LEAD STORAGE UPLOAD FAIL] Storage bucket upload rejected/policy restricted. Using high-efficiency local Base64 compression:', err);
         try {
-          // Efficient compressed webp fallback
-          const options = {
-            maxSizeMB: 0.08, // Target ~80kb budget limit to conserve database text spaces safely
-            maxWidthOrHeight: 800,
-            useWebWorker: true,
-            fileType: 'image/webp'
-          };
-          const compressedBlob = await imageCompression(file, options);
+          // Efficient compressed webp/jpeg fallback
+          const compressedFile = await compressImage(file, { maxDimension: 1080 });
           const base64Url = await new Promise<string>((resolve, reject) => {
             const reader = new FileReader();
             reader.onloadend = () => resolve(reader.result as string);
             reader.onerror = reject;
-            reader.readAsDataURL(compressedBlob);
+            reader.readAsDataURL(compressedFile);
           });
           urls.push(base64Url);
         } catch (compressErr) {
